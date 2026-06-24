@@ -1,0 +1,213 @@
+{
+  "name": "gitview",
+  "displayName": "GitView",
+  "description": "A concise Git insight extension for VS Code with GitLens-style code history and JetBrains-style Git workflows.",
+  "version": "0.1.0",
+  "publisher": "gitview",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mixin-ai/git-view.git"
+  },
+  "engines": {
+    "vscode": "^1.92.0"
+  },
+  "categories": [
+    "Source Control",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "blame",
+    "history",
+    "gitlens",
+    "jetbrains",
+    "idea"
+  ],
+  "activationEvents": [
+    "onView:gitView.fileHistory",
+    "onView:gitView.currentBranchHistory",
+    "onView:gitView.commitDetails",
+    "onCommand:gitView.toggleAnnotate",
+    "onCommand:gitView.showFileHistory",
+    "onCommand:gitView.showFileCommitChange",
+    "onCommand:gitView.compareFileWithCommit",
+    "onCommand:gitView.showCommitDiff",
+    "onCommand:gitView.showCommitContent",
+    "onCommand:gitView.showCommitFileChange",
+    "onCommand:gitView.refreshFileHistory",
+    "onCommand:gitView.refreshCurrentBranchHistory",
+    "onCommand:gitView.selectBranchHistoryBranch",
+    "onCommand:gitView.showCommitDetails",
+    "onCommand:gitView.compareWithRevision",
+    "onCommand:gitView.openOnRemote"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "test": "vitest run",
+    "lint": "eslint src test --ext ts",
+    "package": "vsce package"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "gitView.toggleAnnotate",
+        "title": "GitView: Show Last Editor Per Line",
+        "category": "GitView",
+        "icon": "$(git-commit)"
+      },
+      {
+        "command": "gitView.showFileHistory",
+        "title": "GitView: Show File History",
+        "category": "GitView",
+        "icon": "$(history)"
+      },
+      {
+        "command": "gitView.showFileCommitChange",
+        "title": "GitView: Show File Commit Change",
+        "category": "GitView",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "gitView.compareFileWithCommit",
+        "title": "GitView: Compare File with Commit",
+        "category": "GitView",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "gitView.showCommitDiff",
+        "title": "GitView: Show Commit Diff",
+        "category": "GitView",
+        "icon": "$(git-commit)"
+      },
+      {
+        "command": "gitView.showCommitContent",
+        "title": "GitView: Show Commit Content",
+        "category": "GitView",
+        "icon": "$(git-commit)"
+      },
+      {
+        "command": "gitView.showCommitFileChange",
+        "title": "GitView: Show Commit File Change",
+        "category": "GitView",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "gitView.refreshFileHistory",
+        "title": "GitView: Refresh File History",
+        "category": "GitView",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "gitView.refreshCurrentBranchHistory",
+        "title": "GitView: Refresh Current Branch History",
+        "category": "GitView",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "gitView.selectBranchHistoryBranch",
+        "title": "GitView: Select Branch for History",
+        "category": "GitView",
+        "icon": "$(git-branch)"
+      },
+      {
+        "command": "gitView.showCommitDetails",
+        "title": "GitView: Show Commit Details",
+        "category": "GitView",
+        "icon": "$(git-commit)"
+      },
+      {
+        "command": "gitView.compareWithRevision",
+        "title": "GitView: Compare with Revision",
+        "category": "GitView",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "gitView.openOnRemote",
+        "title": "GitView: Open on Remote",
+        "category": "GitView",
+        "icon": "$(link-external)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "gitView",
+          "title": "GitView",
+          "icon": "media/gitview.svg"
+        }
+      ]
+    },
+    "views": {
+      "gitView": [
+        {
+          "id": "gitView.fileHistory",
+          "name": "Current File History"
+        },
+        {
+          "id": "gitView.currentBranchHistory",
+          "name": "Current Branch History"
+        },
+        {
+          "id": "gitView.commitDetails",
+          "name": "Commit Details"
+        }
+      ]
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "gitView.toggleAnnotate",
+          "group": "navigation@10",
+          "when": "resourceScheme == file"
+        },
+        {
+          "command": "gitView.showFileHistory",
+          "group": "navigation@11",
+          "when": "resourceScheme == file"
+        },
+        {
+          "command": "gitView.compareWithRevision",
+          "group": "navigation@12",
+          "when": "resourceScheme == file"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "gitView.showFileHistory",
+          "group": "gitView@1",
+          "when": "resourceScheme == file"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "gitView.refreshFileHistory",
+          "group": "navigation@1",
+          "when": "view == gitView.fileHistory"
+        },
+        {
+          "command": "gitView.refreshCurrentBranchHistory",
+          "group": "navigation@1",
+          "when": "view == gitView.currentBranchHistory"
+        },
+        {
+          "command": "gitView.selectBranchHistoryBranch",
+          "group": "navigation@2",
+          "when": "view == gitView.currentBranchHistory"
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "@types/vscode": "^1.92.0",
+    "@typescript-eslint/eslint-plugin": "^8.32.1",
+    "@typescript-eslint/parser": "^8.32.1",
+    "@vscode/vsce": "^3.4.2",
+    "eslint": "^9.27.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
+  }
+}
